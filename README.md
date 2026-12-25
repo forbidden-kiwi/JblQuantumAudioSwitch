@@ -1,35 +1,35 @@
-# JBL Quantum Audio-Umschalter
+# JBL Quantum Audio Switch
 
-Windows-Tool, das die Standard-Audiogeräte wechselt, sobald du ein **JBL-Quantum-Headset mit USB-Dongle** ein- oder ausschaltest.
+Windows tray tool that switches the default audio devices when a **JBL Quantum headset with a USB dongle** is turned on or off.
 
-Die USB-Basisstation bleibt am PC. Windows sieht deshalb oft weiter das Headset-Gerät, auch wenn das Headset aus ist. Dieses Programm fragt den echten Link-Status des Dongles ab und schaltet dann um:
+The USB base station stays plugged into the PC. Windows therefore often keeps showing the headset device even after the headset is off. This program queries the dongle's actual link state and then switches:
 
-- **Headset ein:** Wiedergabe auf das Game-Gerät, Chat/Kommunikation und Mikrofon auf das Chat-Gerät
-- **Headset aus:** zurück auf das Standardgerät, zum Beispiel Lautsprecher
+- **Headset on:** playback to the Game device, chat/communications and microphone to the Chat device
+- **Headset off:** back to the fallback device, for example speakers
 
-Sind mehrere JBL-Dongles gleichzeitig eingesteckt, überwacht das Tool alle. Es schaltet auf das Headset, das gerade eingeschaltet ist.
+If several JBL dongles are plugged in at the same time, the tool watches all of them. It switches to the headset that is currently on.
 
-## Unterstützte Headsets
+## Supported headsets
 
-Das Tool erkennt die gängigen JBL-Quantum-Funkmodelle mit 2.4-GHz-Dongle:
+The tool recognizes common JBL Quantum wireless models with a 2.4 GHz dongle:
 
 - HIDV1: Quantum 350, 360, 360P, 360X, 600, 610, 800, 810, 910, 910P, 910X
 - HIDV3: Quantum 520, 520X, 650, 650X, 850, 950, 950X
-- Quantum One, falls der Dongle denselben Link-Status liefert
+- Quantum One, if the dongle reports the same link state
 
-Kabelgebundene Modelle ohne Dongle, Quantum TWS und Stream-Mikrofone sind nicht enthalten.
+Wired models without a dongle, Quantum TWS, and stream microphones are not included.
 
-## Voraussetzungen
+## Requirements
 
-- Windows 10 oder Windows 11
-- JBL-Quantum-Headset mit USB-Dongle
-- .NET Framework 4.x (bei Windows 10/11 bereits vorhanden)
+- Windows 10 or Windows 11
+- JBL Quantum headset with USB dongle
+- .NET Framework 4.x (already included with Windows 10/11)
 
 ## Start
 
-1. `dist\JblQuantumAudioSwitch.exe` starten
-2. Beim ersten Start das Standardgerät wählen, zum Beispiel deine Lautsprecher
-3. Das Programm bleibt im Infobereich der Taskleiste
+1. Run `dist\JblQuantumAudioSwitch.exe`
+2. On first start, choose the fallback device, for example your speakers
+3. The program stays in the notification area of the taskbar
 
 Optional:
 
@@ -37,36 +37,36 @@ Optional:
 powershell -ExecutionPolicy Bypass -File .\install.ps1
 ```
 
-Das kopiert die EXE nach `%LOCALAPPDATA%\JblQuantumAudioSwitch` und startet sie.
+This copies the EXE to `%LOCALAPPDATA%\JblQuantumAudioSwitch` and starts it.
 
-## Bedienung
+## Usage
 
-Rechtsklick auf das Tray-Symbol:
+Right-click the tray icon:
 
-- Status aktualisieren
-- Jetzt auf Headset
-- Jetzt auf Standardgerät
-- Einstellungen
-- Beenden
+- Refresh status
+- Switch to headset now
+- Switch to fallback device now
+- Settings
+- Exit
 
-In den Einstellungen kannst du Standardgeräte, Mikrofon-Umschaltung und Autostart setzen.
+In Settings you can set fallback devices, microphone switching, and auto-start.
 
-Diagnose ohne Tray:
+Diagnostics without the tray:
 
 ```bat
 dist\JblQuantumAudioSwitch.exe --diagnose
 ```
 
-## Selbst bauen
+## Build from source
 
 ```bat
 build.bat
 ```
 
-Der Build nutzt den Windows-Compiler `csc.exe` und führt die Protokolltests aus.
+The build uses the Windows compiler `csc.exe` and runs the protocol tests.
 
-## Hinweise
+## Notes
 
-- QuantumENGINE kann parallel laufen. Das Tool öffnet die HID-Schnittstelle im Shared-Modus.
-- Wenn das Headset schon vor dem PC eingeschaltet war, kann der Status kurz unbekannt bleiben, bis der Dongle antwortet. Ein kurzes Aus- und Einschalten hilft.
-- Das Projekt ist inoffiziell und steht in keiner Verbindung zu JBL oder HARMAN.
+- QuantumENGINE can run at the same time. The tool opens the HID interface in shared mode.
+- If the headset was already on before the PC started, the status can stay unknown for a short time until the dongle answers. Turning the headset off and on again helps.
+- This project is unofficial and is not affiliated with JBL or HARMAN.

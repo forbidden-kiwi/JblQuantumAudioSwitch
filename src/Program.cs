@@ -29,7 +29,7 @@ namespace JblQuantumAudioSwitch
                 if (!created)
                 {
                     MessageBox.Show(
-                        "Der JBL Quantum Audio-Umschalter läuft bereits.",
+                        "JBL Quantum Audio Switch is already running.",
                         "JBL Quantum",
                         MessageBoxButtons.OK,
                         MessageBoxIcon.Information);
@@ -78,14 +78,14 @@ namespace JblQuantumAudioSwitch
                 try { Console.WriteLine(line); } catch { }
             };
 
-            write("JBL Quantum Audio-Umschalter – Diagnose");
+            write("JBL Quantum Audio Switch - diagnostics");
             write("");
-            write("HID-Collections:");
+            write("HID collections:");
 
             List<HidCollectionInfo> collections = JblHidMonitor.EnumerateCollections();
             if (collections.Count == 0)
             {
-                write("  (keine gefunden)");
+                write("  (none found)");
             }
             for (int i = 0; i < collections.Count; i++)
             {
@@ -99,7 +99,7 @@ namespace JblQuantumAudioSwitch
                     item.InterfaceNumber,
                     item.InputReportByteLength,
                     item.FeatureReportByteLength,
-                    item.Model != null ? item.Model.Name : "unbekanntes JBL-Gerät"));
+                    item.Model != null ? item.Model.Name : "unknown JBL device"));
                 write("    " + item.Path);
             }
 
@@ -108,24 +108,24 @@ namespace JblQuantumAudioSwitch
             string detail;
             if (JblHidMonitor.TryQueryLinkState(out connected, out detail))
             {
-                write("Link-Status: " + (connected ? "mindestens ein Headset EIN" : "alle Headsets AUS") + " (" + detail + ")");
+                write("Link status: " + (connected ? "at least one headset ON" : "all headsets OFF") + " (" + detail + ")");
             }
             else
             {
-                write("Link-Status: unbekannt (" + detail + ")");
+                write("Link status: unknown (" + detail + ")");
             }
 
             write("");
-            write("Wiedergabe:");
+            write("Playback:");
             PrintDevices(write, CoreAudio.ListPlayback(false));
-            write("Aufnahme:");
+            write("Recording:");
             PrintDevices(write, CoreAudio.ListRecording(false));
 
             AudioEndpoint defaultPlayback = CoreAudio.GetDefaultPlayback(1);
             AudioEndpoint defaultRecording = CoreAudio.GetDefaultRecording(1);
             write("");
-            write("Standard-Wiedergabe: " + (defaultPlayback != null ? defaultPlayback.Name : "(keine)"));
-            write("Standard-Aufnahme: " + (defaultRecording != null ? defaultRecording.Name : "(keine)"));
+            write("Default playback: " + (defaultPlayback != null ? defaultPlayback.Name : "(none)"));
+            write("Default recording: " + (defaultRecording != null ? defaultRecording.Name : "(none)"));
 
             string path = System.IO.Path.Combine(Logger.DirectoryPath, "diagnose.txt");
             System.IO.File.WriteAllText(path, output.ToString());
@@ -135,14 +135,14 @@ namespace JblQuantumAudioSwitch
         {
             if (devices.Count == 0)
             {
-                write("  (keine)");
+                write("  (none)");
                 return;
             }
 
             for (int i = 0; i < devices.Count; i++)
             {
                 AudioEndpoint device = devices[i];
-                write(string.Format("  [{0}] {1}", device.IsActive ? "aktiv" : "inaktiv", device.Name));
+                write(string.Format("  [{0}] {1}", device.IsActive ? "active" : "inactive", device.Name));
             }
         }
     }

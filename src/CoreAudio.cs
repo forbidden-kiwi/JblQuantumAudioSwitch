@@ -13,7 +13,7 @@ namespace JblQuantumAudioSwitch
 
         public override string ToString()
         {
-            return Name ?? Id ?? "(unbekannt)";
+            return Name ?? Id ?? "(unknown)";
         }
     }
 

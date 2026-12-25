@@ -20,7 +20,7 @@ namespace JblQuantumAudioSwitch
         {
             _config = config;
 
-            Text = "JBL Quantum – Audio-Umschalter";
+            Text = "JBL Quantum Audio Switch";
             FormBorderStyle = FormBorderStyle.FixedDialog;
             MaximizeBox = false;
             MinimizeBox = false;
@@ -29,12 +29,12 @@ namespace JblQuantumAudioSwitch
             Font = new Font("Segoe UI", 9F);
 
             Label intro = new Label();
-            intro.Text = "Wenn das JBL-Headset eingeschaltet wird, wechselt Windows darauf. Beim Ausschalten geht es zurück auf das hier gewählte Gerät.";
+            intro.Text = "When the JBL headset is turned on, Windows switches to it. When it is turned off, Windows returns to the device selected here.";
             intro.Location = new Point(16, 16);
             intro.Size = new Size(488, 40);
 
             Label playbackLabel = new Label();
-            playbackLabel.Text = "Standard-Wiedergabe (Headset aus)";
+            playbackLabel.Text = "Fallback playback (headset off)";
             playbackLabel.Location = new Point(16, 68);
             playbackLabel.AutoSize = true;
 
@@ -44,7 +44,7 @@ namespace JblQuantumAudioSwitch
             _playback.Size = new Size(488, 24);
 
             Label recordingLabel = new Label();
-            recordingLabel.Text = "Standard-Aufnahme (Headset aus)";
+            recordingLabel.Text = "Fallback recording (headset off)";
             recordingLabel.Location = new Point(16, 126);
             recordingLabel.AutoSize = true;
 
@@ -54,43 +54,43 @@ namespace JblQuantumAudioSwitch
             _recording.Size = new Size(488, 24);
 
             _switchPlayback = new CheckBox();
-            _switchPlayback.Text = "Wiedergabe automatisch umschalten";
+            _switchPlayback.Text = "Switch playback automatically";
             _switchPlayback.Location = new Point(16, 188);
             _switchPlayback.AutoSize = true;
             _switchPlayback.Checked = config.SwitchPlayback;
 
             _switchCommunication = new CheckBox();
-            _switchCommunication.Text = "Kommunikationsgerät (Chat) automatisch umschalten";
+            _switchCommunication.Text = "Switch communications device (Chat) automatically";
             _switchCommunication.Location = new Point(16, 214);
             _switchCommunication.AutoSize = true;
             _switchCommunication.Checked = config.SwitchCommunication;
 
             _switchRecording = new CheckBox();
-            _switchRecording.Text = "Mikrofon automatisch umschalten";
+            _switchRecording.Text = "Switch microphone automatically";
             _switchRecording.Location = new Point(16, 240);
             _switchRecording.AutoSize = true;
             _switchRecording.Checked = config.SwitchRecording;
 
             _autoStart = new CheckBox();
-            _autoStart.Text = "Mit Windows starten";
+            _autoStart.Text = "Start with Windows";
             _autoStart.Location = new Point(16, 266);
             _autoStart.AutoSize = true;
             _autoStart.Checked = config.AutoStart || AutoStart.IsEnabled();
 
             _notifications = new CheckBox();
-            _notifications.Text = "Kurze Hinweise anzeigen";
+            _notifications.Text = "Show brief notifications";
             _notifications.Location = new Point(16, 292);
             _notifications.AutoSize = true;
             _notifications.Checked = config.ShowNotifications;
 
             Button save = new Button();
-            save.Text = "Speichern";
+            save.Text = "Save";
             save.Location = new Point(328, 322);
             save.Size = new Size(84, 26);
             save.Click += OnSave;
 
             Button cancel = new Button();
-            cancel.Text = "Abbrechen";
+            cancel.Text = "Cancel";
             cancel.Location = new Point(420, 322);
             cancel.Size = new Size(84, 26);
             cancel.Click += delegate { DialogResult = DialogResult.Cancel; Close(); };
@@ -120,7 +120,7 @@ namespace JblQuantumAudioSwitch
         private static void FillCombo(ComboBox combo, List<AudioEndpoint> devices, string selectedId)
         {
             combo.Items.Clear();
-            combo.Items.Add(new AudioEndpoint { Id = "", Name = "Automatisch (zuletzt verwendetes Gerät)" });
+            combo.Items.Add(new AudioEndpoint { Id = "", Name = "Automatic (last used device)" });
 
             int selected = 0;
             for (int i = 0; i < devices.Count; i++)

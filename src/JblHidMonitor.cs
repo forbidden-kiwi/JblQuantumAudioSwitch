@@ -60,7 +60,7 @@ namespace JblQuantumAudioSwitch
         private HeadsetStatus _status = new HeadsetStatus
         {
             State = HeadsetPowerState.Unknown,
-            Detail = "Startet",
+            Detail = "Starting",
             ModelName = "JBL Quantum",
             HidAvailable = false
         };
@@ -191,14 +191,14 @@ namespace JblQuantumAudioSwitch
             List<HidCollectionInfo> collections = EnumerateCollections();
             if (collections.Count == 0)
             {
-                detail = "Keine JBL-Quantum-HID-Schnittstelle gefunden.";
+                detail = "No JBL Quantum HID interface found.";
                 return false;
             }
 
             List<HidCollectionInfo> chosen = ChooseCollections(collections);
             if (chosen.Count == 0)
             {
-                detail = "Keine passende HID-Collection gefunden.";
+                detail = "No matching HID collection found.";
                 return false;
             }
 
@@ -213,14 +213,14 @@ namespace JblQuantumAudioSwitch
                 {
                     if (handle.IsInvalid)
                     {
-                        AppendDetail(text, modelName + ": HID-Gerät konnte nicht geöffnet werden");
+                        AppendDetail(text, modelName + ": could not open HID device");
                         continue;
                     }
 
                     bool state;
                     if (!QueryHandle(handle, item, ResolveProtocol(item), out state))
                     {
-                        AppendDetail(text, modelName + ": keine Antwort auf die Link-Abfrage");
+                        AppendDetail(text, modelName + ": no answer to the link query");
                         continue;
                     }
 
@@ -231,12 +231,12 @@ namespace JblQuantumAudioSwitch
                         JblModels.ActiveModel = item.Model;
                     }
 
-                    AppendDetail(text, modelName + (state ? " eingeschaltet" : " ausgeschaltet"));
+                    AppendDetail(text, modelName + (state ? " on" : " off"));
                 }
             }
 
             connected = anyOn;
-            detail = text.Length > 0 ? text.ToString() : "Keine Antwort auf die Link-Abfrage.";
+            detail = text.Length > 0 ? text.ToString() : "No answer to the link query.";
             return anyAnswer;
         }
 
@@ -384,15 +384,15 @@ namespace JblQuantumAudioSwitch
         {
             if (state == HeadsetPowerState.On)
             {
-                return "eingeschaltet";
+                return "on";
             }
 
             if (state == HeadsetPowerState.Off)
             {
-                return "ausgeschaltet";
+                return "off";
             }
 
-            return "Status unbekannt";
+            return "status unknown";
         }
 
         private HeadsetStatus ResolveWithoutHid()
@@ -415,7 +415,7 @@ namespace JblQuantumAudioSwitch
                     return new HeadsetStatus
                     {
                         State = HeadsetPowerState.On,
-                        Detail = "Headset über Windows-Audiogerät erkannt",
+                        Detail = "Headset detected via Windows audio device",
                         ModelName = "JBL Quantum",
                         HidAvailable = false
                     };
@@ -425,7 +425,7 @@ namespace JblQuantumAudioSwitch
                 return new HeadsetStatus
                 {
                     State = HeadsetPowerState.NoDongle,
-                    Detail = "Kein JBL-Quantum-Dongle gefunden",
+                    Detail = "No JBL Quantum dongle found",
                     ModelName = "JBL Quantum",
                     HidAvailable = false
                 };
@@ -434,7 +434,7 @@ namespace JblQuantumAudioSwitch
             return new HeadsetStatus
             {
                 State = HeadsetPowerState.Unknown,
-                Detail = "Dongle gefunden, Headset-Status noch unbekannt",
+                Detail = "Dongle found, headset status still unknown",
                 ModelName = collections[0].Model != null ? collections[0].Model.Name : "JBL Quantum",
                 HidAvailable = true
             };

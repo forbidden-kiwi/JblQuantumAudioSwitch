@@ -92,8 +92,8 @@ namespace JblQuantumAudioSwitch
             }
 
             LastAction = changed
-                ? "Audio auf das JBL-Headset umgeschaltet"
-                : "Headset ist aktiv, Windows-Standard war bereits gesetzt";
+                ? "Audio switched to the JBL headset"
+                : "Headset is active, Windows default was already set";
         }
 
         private void ApplyFallback()
@@ -130,8 +130,8 @@ namespace JblQuantumAudioSwitch
             }
 
             LastAction = changed
-                ? "Audio auf Standardgerät zurückgeschaltet"
-                : "Standardgerät war bereits aktiv";
+                ? "Audio switched back to the fallback device"
+                : "Fallback device was already active";
         }
 
         private void RememberCurrentIfNeeded()

@@ -3,7 +3,7 @@ $ErrorActionPreference = "Stop"
 $root = Split-Path -Parent $MyInvocation.MyCommand.Path
 $exe = Join-Path $root "dist\JblQuantumAudioSwitch.exe"
 if (-not (Test-Path $exe)) {
-    throw "dist\JblQuantumAudioSwitch.exe fehlt. Zuerst build.bat ausfuehren."
+    throw "dist\JblQuantumAudioSwitch.exe is missing. Run build.bat first."
 }
 
 $targetDir = Join-Path $env:LOCALAPPDATA "JblQuantumAudioSwitch"
@@ -19,5 +19,5 @@ $shortcut.TargetPath = $targetExe
 $shortcut.WorkingDirectory = $targetDir
 $shortcut.Save()
 
-Write-Host "Installiert nach $targetDir"
+Write-Host "Installed to $targetDir"
 Start-Process $targetExe

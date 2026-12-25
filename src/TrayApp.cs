@@ -48,12 +48,12 @@ namespace JblQuantumAudioSwitch
         private ContextMenuStrip BuildMenu()
         {
             ContextMenuStrip menu = new ContextMenuStrip();
-            menu.Items.Add("Status aktualisieren", null, delegate { RefreshStatus(); });
-            menu.Items.Add("Jetzt auf Headset", null, delegate { ForceHeadset(); });
-            menu.Items.Add("Jetzt auf Standardgerät", null, delegate { _switcher.ForceFallback(); Notify(_switcher.LastAction); });
+            menu.Items.Add("Refresh status", null, delegate { RefreshStatus(); });
+            menu.Items.Add("Switch to headset now", null, delegate { ForceHeadset(); });
+            menu.Items.Add("Switch to fallback device now", null, delegate { _switcher.ForceFallback(); Notify(_switcher.LastAction); });
             menu.Items.Add(new ToolStripSeparator());
-            menu.Items.Add("Einstellungen", null, delegate { ShowSettings(); });
-            menu.Items.Add("Beenden", null, delegate { Exit(); });
+            menu.Items.Add("Settings", null, delegate { ShowSettings(); });
+            menu.Items.Add("Exit", null, delegate { Exit(); });
             return menu;
         }
 
@@ -166,13 +166,13 @@ namespace JblQuantumAudioSwitch
             switch (status.State)
             {
                 case HeadsetPowerState.On:
-                    return "Ein";
+                    return "On";
                 case HeadsetPowerState.Off:
-                    return "Aus";
+                    return "Off";
                 case HeadsetPowerState.NoDongle:
-                    return "Keine Basisstation";
+                    return "No base station";
                 default:
-                    return "Unbekannt";
+                    return "Unknown";
             }
         }
 
