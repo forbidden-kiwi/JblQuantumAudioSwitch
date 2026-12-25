@@ -19,6 +19,8 @@ The tool recognizes common JBL Quantum wireless models with a 2.4 GHz dongle:
 
 Wired models without a dongle, Quantum TWS, and stream microphones are not included.
 
+So far only the Quantum 950 and Quantum 650 have been tested. Other models are recognized from the known dongle IDs, but it is not guaranteed that they will work immediately.
+
 ## Requirements
 
 - Windows 10 or Windows 11
@@ -70,3 +72,4 @@ The build uses the Windows compiler `csc.exe` and runs the protocol tests.
 - QuantumENGINE can run at the same time. The tool opens the HID interface in shared mode.
 - If the headset was already on before the PC started, the status can stay unknown for a short time until the dongle answers. Turning the headset off and on again helps.
 - This project is unofficial and is not affiliated with JBL or HARMAN.
+- Only the Quantum 950 and Quantum 650 have been tested so far. Other models may need extra work before they switch correctly.
