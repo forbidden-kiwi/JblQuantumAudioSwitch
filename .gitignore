@@ -1,0 +1,7 @@
+bin/
+obj/
+dist/*.pdb
+dist/ProtocolTests.exe
+*.user
+*.suo
+.vs/
